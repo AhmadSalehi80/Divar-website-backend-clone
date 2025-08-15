@@ -5,6 +5,7 @@ const { mainRouter } = require("./src/app.routes")
 const { NotFoundHandler } = require("./src/common/exception/notFound.handler")
 const { AllExceptionsHandler } = require("./src/common/exception/all-exception.handler")
 const cors = require('cors');
+const cookieParser = require("cookie-parser")
 
 dotenv.config()
 
@@ -16,6 +17,7 @@ async function main() {
     app.use(cors())
     app.use(express.json())
     app.use(express.urlencoded({ extended: true }))
+    app.use(cookieParser(process.env.COOKIE_SECRET_KEY))
 
     // Optional fallback for req.body if needed
     app.use((req, res, next) => {

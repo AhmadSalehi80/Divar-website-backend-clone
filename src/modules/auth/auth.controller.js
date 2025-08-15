@@ -1,6 +1,8 @@
 const { AuthMessage } = require("./auth.messages")
 const authService = require("./auth.service")
 const autoBind = require("auto-bind")
+// const cookie = require("cookie-parser")
+const {NodeEnv} = require("../../common/constants/env.enum")
 
 class AuthController {
     #service
@@ -27,9 +29,13 @@ class AuthController {
         try {
             const { mobile, code } = req.body;
 
-            await this.#service.checkOTP(mobile, code);
+            const token = await this.#service.checkOTP(mobile, code);
 
-            return resp.json({
+            return resp.cookie("access_token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV == NodeEnv.Production
+
+            }).status(200).json({
                 message: AuthMessage.LoginSuccessfully
             });
         } catch (error) {
