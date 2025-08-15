@@ -6,5 +6,5 @@ const mainRouter = Router()
 mainRouter.use("/auth", AuthRouter)
 
 module.exports = {
-    mainRouter: Router
+     mainRouter
 }

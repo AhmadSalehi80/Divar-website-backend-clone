@@ -10,21 +10,31 @@ class AuthController {
     }
 
     async sendOTP(req, resp, next) {
-        try {   
-            const { mobile } = req.body
-            await this.#service.sendOTP(mobile)
-            return {
+        try {
+            const { mobile } = req.body;
+
+            await this.#service.sendOTP(mobile);
+
+            return resp.json({
                 message: AuthMessage.SendOtpSuccessfully
-            }
+            });
         } catch (error) {
-            next(error)
+            console.error('Error in sendOTP:', error);
+            next(error);
         }
     }
     async checkOTP(req, resp, next) {
         try {
-            
+            const { mobile, code } = req.body;
+
+            await this.#service.checkOTP(mobile, code);
+
+            return resp.json({
+                message: AuthMessage.LoginSuccessfully
+            });
         } catch (error) {
-            next(error)
+            console.error('Error in sendOTP:', error);
+            next(error);
         }
     }
     async logout(req, resp, next) {
