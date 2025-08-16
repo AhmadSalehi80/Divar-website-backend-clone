@@ -66,3 +66,15 @@
  *       200:
  *         description: success
  */
+
+/**
+ * @swagger
+ * /auth/logout:
+ *   get:
+ *     summary: log out user
+ *     tags:
+ *       - Auth
+ *     responses:
+ *       200:
+ *         description: success
+ */

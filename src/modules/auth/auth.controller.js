@@ -3,6 +3,7 @@ const authService = require("./auth.service")
 const autoBind = require("auto-bind")
 // const cookie = require("cookie-parser")
 const {NodeEnv} = require("../../common/constants/env.enum")
+const { CookieNames } = require("../../common/constants/cookies.enum")
 
 class AuthController {
     #service
@@ -31,7 +32,7 @@ class AuthController {
 
             const token = await this.#service.checkOTP(mobile, code);
 
-            return resp.cookie("access_token", token, {
+            return resp.cookie(CookieNames.AccessToken, token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV == NodeEnv.Production
 
@@ -45,7 +46,10 @@ class AuthController {
     }
     async logout(req, resp, next) {
         try {
-            
+            return resp.clearCookie(CookieNames.AccessToken).status(200).json({
+                message: AuthMessage.LogoutSuccessfully
+            })
+
         } catch (error) {
             next(error)
         }
