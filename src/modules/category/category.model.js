@@ -1,4 +1,4 @@
-const { Schema, Model} = require("mongoose")
+const { Schema, model, Types} = require("mongoose")
 
 const CategoryShcema = new Schema({
     name: {type: String, required: true},
@@ -20,7 +20,7 @@ CategoryShcema.virtual("children", {
     foreignField: "parent"
 })
 
-const CategoryModel = Model("category", CategoryShcema)
+const CategoryModel = model("category", CategoryShcema)
 
 module.exports = {
     CategoryModel

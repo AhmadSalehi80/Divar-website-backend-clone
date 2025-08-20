@@ -8,7 +8,7 @@ class CategoryController {
     #service
     constructor() {
         autoBind(this)
-        this.#service = categoryService()
+        this.#service = categoryService
     }
 
     async create(req, resp, next) {

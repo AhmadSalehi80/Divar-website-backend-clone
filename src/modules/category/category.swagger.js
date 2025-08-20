@@ -43,9 +43,7 @@
  *           schema:
  *             $ref: '#/components/schemas/CreateCategory'
 */
-//  *     responses:
-//  *       200:
-//  *         description: success
+
 
 /**
  * @swagger
