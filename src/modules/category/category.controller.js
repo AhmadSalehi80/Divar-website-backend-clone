@@ -8,12 +8,13 @@ class CategoryController {
     #service
     constructor() {
         autoBind(this)
-        this.#service = categoryService
+        this.#service = categoryService 
     }
 
     async create(req, resp, next) {
         try {
-            const { name, icon, slug, parent } = req.body
+            let { name, icon, slug, parent } = req.body
+            if (parent === '') parent = undefined;
             await this.#service.create({name, icon, slug, parent})
             return resp.status(HttpCodes.CREATED).json({
                 message: CategoryMessage.Created

@@ -5,7 +5,7 @@ const CategoryShcema = new Schema({
     slug: {type: String, required: true, index: true},
     icon: {type: String, required: true},
     parent: {type: Types.ObjectId, ref: "Category", required: false},   
-    parents: {type: [Types.ObjectId], ref: "Category", required: false, default: []}
+    parents: {type: [Types.ObjectId], required: false, default: []}
 }, {
     versionKey: false,
     id: false,
@@ -20,8 +20,13 @@ CategoryShcema.virtual("children", {
     foreignField: "parent"
 })
 
-const CategoryModel = model("category", CategoryShcema)
-
-module.exports = {
-    CategoryModel
+function autoPopulate(next) {
+    this.populate([{path: "children"}])
+    next()
 }
+
+CategoryShcema.pre("find", autoPopulate).pre("findOne", autoPopulate)
+
+const CategoryModel = model("Category", CategoryShcema)
+
+module.exports = CategoryModel

@@ -23,8 +23,6 @@
  *           type: string
  *         parent:
  *           type: string
- * 
- *     
  */
 
 /**
@@ -42,8 +40,10 @@
  *         application/json:
  *           schema:
  *             $ref: '#/components/schemas/CreateCategory'
-*/
-
+ *     responses:
+ *       201:
+ *         description: Category created successfully
+ */
 
 /**
  * @swagger
@@ -54,5 +54,5 @@
  *       - Category
  *     responses:
  *       200:
- *         description: success
+ *         description: List of all categories
  */
