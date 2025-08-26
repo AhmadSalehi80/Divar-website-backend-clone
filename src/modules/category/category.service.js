@@ -13,7 +13,7 @@ class CategoryService {
     }
 
     async find() {
-        return await this.#model.find({parent: {$exists: false}}).populate([{path: "children"}])
+        return await this.#model.find({parent: {$exists: false}})
     }
 
     async create(categoryDto) {
