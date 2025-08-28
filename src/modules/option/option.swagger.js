@@ -62,7 +62,7 @@
 
 /**
  * @swagger
- * /option/{categoryId}:
+ * /option/by-category/{categoryId}:
  *   get:
  *     summary: get all Options of category
  *     tags:
@@ -71,6 +71,34 @@
  *       - in: path
  *         name: categoryId
  *         type: string
+ *     responses:
+ *       200:
+ *         description: List of all Options
+ */
+
+/**
+ * @swagger
+ * /option/{id}:
+ *   get:
+ *     summary: get option by id 
+ *     tags:
+ *       - Option
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         type: string
+ *     responses:
+ *       200:
+ *         description: List of all Options
+ */
+
+/**
+ * @swagger
+ * /option:
+ *   get:
+ *     summary: get all options 
+ *     tags:
+ *       - Option
  *     responses:
  *       200:
  *         description: List of all Options
