@@ -13,7 +13,11 @@ class OptionController {
 
     async create(req, resp, next) {
         try {
-            
+            const { title, key, guide, enum: list, type, category } = req.body
+            await this.#service.create({ title, key, guide, enum: list, type, category })
+            return resp.status(HttpCodes.CREATED).json({
+                message: OptionMessage.Created
+            })
         } catch (error) {
             next(error)
         }
