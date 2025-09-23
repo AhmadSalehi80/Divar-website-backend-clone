@@ -1,4 +1,4 @@
-const { Schema, Types } = require("mongoose");
+const { Schema, Types, model } = require("mongoose");
 
 const OptionSchema = new Schema({
     title: {type: String, required: true},
@@ -11,6 +11,4 @@ const OptionSchema = new Schema({
 
 const OptionModel = model("option", OptionSchema)
 
-module.exports = {
-    OptionModel
-}
+module.exports = OptionModel

@@ -1,6 +1,6 @@
 const { Schema, model, Types} = require("mongoose")
 
-const CategoryShcema = new Schema({
+const CategorySchema = new Schema({
     name: {type: String, required: true},
     slug: {type: String, required: true, index: true},
     icon: {type: String, required: true},
@@ -14,7 +14,7 @@ const CategoryShcema = new Schema({
     }
 })
 
-CategoryShcema.virtual("children", {
+CategorySchema.virtual("children", {
     ref: "Category",
     localField: "_id",
     foreignField: "parent"
@@ -25,8 +25,8 @@ function autoPopulate(next) {
     next()
 }
 
-CategoryShcema.pre("find", autoPopulate).pre("findOne", autoPopulate)
+CategorySchema.pre("find", autoPopulate).pre("findOne", autoPopulate)
 
-const CategoryModel = model("Category", CategoryShcema)
+const CategoryModel = model("Category", CategorySchema)
 
 module.exports = CategoryModel

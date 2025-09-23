@@ -78,6 +78,24 @@
 
 /**
  * @swagger
+ * /option/by-category-slug/{slug}:
+ *   get:
+ *     summary: get all Options of category
+ *     tags:
+ *       - Option
+ *     parameters:
+ *       - in: path
+ *         name: slug
+ *         type: string
+ *     responses:
+ *       200:
+ *         description: List of all Options
+ */
+
+
+
+/**
+ * @swagger
  * /option/{id}:
  *   get:
  *     summary: get option by id 
@@ -86,10 +104,29 @@
  *     parameters:
  *       - in: path
  *         name: id
- *         type: string
+ *         schema:
+ *          type: string
  *     responses:
  *       200:
  *         description: List of all Options
+ */
+
+
+/**
+ * @swagger
+ * /option/{id}:
+ *   delete:
+ *     summary: delete option by id 
+ *     tags:
+ *       - Option
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *          type: string
+ *     responses:
+ *       200:
+ *         description: Option Deleted Successfully
  */
 
 /**

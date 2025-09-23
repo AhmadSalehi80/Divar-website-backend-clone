@@ -25,7 +25,8 @@ class OptionController {
 
     async find(req, resp, next) {
         try {
-          
+            const options = await this.#service.find()
+            return resp.json(options)
         } catch (error) {
             next(error)
         }
@@ -33,7 +34,9 @@ class OptionController {
 
     async findByCategoryId(req, resp, next) {
         try {
-          
+            const {categoryId} = req.params
+            const option = await this.#service.findByCategoryId(categoryId)
+            return resp.json(option)
         } catch (error) {
             next(error)
         }
@@ -41,11 +44,37 @@ class OptionController {
 
     async findById(req, resp, next) {
         try {
-          
+            const {id} = req.params
+            const option = await this.#service.findById(id)
+            return resp.json(option)
         } catch (error) {
             next(error)
         }
     }
+
+    async removeById(req, resp, next) {
+        try {
+            const {id} = req.params
+            await this.#service.removeById(id)
+            return resp.json({
+                message: OptionMessage.Deleted
+            })
+        } catch (error) {
+            next(error)
+        }
+    }
+
+
+    async findByCategorySlug(req, resp, next) {
+        try {
+            const {slug} = req.params
+            const options = await this.#service.findByCategorySlug(slug)
+            return resp.json(options)
+        } catch (error) {
+            next(error)
+        }
+    }
+    
 
 }
 
