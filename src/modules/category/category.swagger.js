@@ -56,3 +56,21 @@
  *       200:
  *         description: List of all categories
  */
+
+/**
+ * @swagger
+ * /category/{id}:
+ *   delete:
+ *     summary: delete a category
+ *     tags:
+ *       - Category
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Category deleted successfully
+ */

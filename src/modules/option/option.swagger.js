@@ -25,6 +25,32 @@
  *           type: string
  *         guide:
  *           type: string
+ *         required:
+ *           type: boolean
+ *         type:
+ *           type: string
+ *           enum:
+ *             - number
+ *             - string
+ *             - boolean
+ *             - array
+ *         enum:
+ *           type: array
+ *           items:
+ *             type: string
+ *     UpdateOption:
+ *       type: object
+ *       properties:
+ *         title:
+ *           type: string
+ *         key:
+ *           type: string
+ *         category:
+ *           type: string
+ *         guide:
+ *           type: string
+ *         required:
+ *           type: boolean
  *         type:
  *           type: string
  *           enum:
@@ -37,7 +63,6 @@
  *           items:
  *             type: string
  */
-
 
 /**
  * @swagger
@@ -59,7 +84,6 @@
  *         description: Option created successfully
  */
 
-
 /**
  * @swagger
  * /option/by-category/{categoryId}:
@@ -70,7 +94,9 @@
  *     parameters:
  *       - in: path
  *         name: categoryId
- *         type: string
+ *         required: true
+ *         schema:
+ *           type: string
  *     responses:
  *       200:
  *         description: List of all Options
@@ -86,13 +112,13 @@
  *     parameters:
  *       - in: path
  *         name: slug
- *         type: string
+ *         required: true
+ *         schema:
+ *           type: string
  *     responses:
  *       200:
  *         description: List of all Options
  */
-
-
 
 /**
  * @swagger
@@ -104,13 +130,13 @@
  *     parameters:
  *       - in: path
  *         name: id
+ *         required: true
  *         schema:
- *          type: string
+ *           type: string
  *     responses:
  *       200:
- *         description: List of all Options
+ *         description: Option details
  */
-
 
 /**
  * @swagger
@@ -122,11 +148,32 @@
  *     parameters:
  *       - in: path
  *         name: id
+ *         required: true
  *         schema:
- *          type: string
+ *           type: string
  *     responses:
  *       200:
  *         description: Option Deleted Successfully
+ */
+
+/**
+ * @swagger
+ * /option/{id}:
+ *   put:
+ *     summary: update option by id 
+ *     tags:
+ *       - Option
+ *     requestBody:
+ *       content:
+ *         application/x-www-form-urlencoded:
+ *           schema:
+ *             $ref: '#/components/schemas/UpdateOption'
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/UpdateOption'
+ *     responses:
+ *       200:
+ *         description: Option Updated Successfully
  */
 
 /**

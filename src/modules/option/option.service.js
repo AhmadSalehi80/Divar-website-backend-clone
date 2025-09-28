@@ -4,6 +4,8 @@ const createHttpError = require("http-errors");
 const categoryService = require("../category/category.service");
 const { OptionMessage } = require("./option.message");
 const { default: slugify } = require("slugify");
+const { isTrue, isFalse } = require("../../common/utils/functions");
+const { isValidObjectId } = require("mongoose");
 
 class OptionService {
   #model;
@@ -38,8 +40,45 @@ class OptionService {
       optionDto.enum = [];
     }
 
+    if (isTrue(optionDto?.required)) optionDto.required = true;
+    if (isFalse(optionDto?.required)) optionDto.required = false;
     const option = await this.#model.create(optionDto);
     return option;
+  }
+
+  async update(id, optionDto) {
+    const existOption = await this.checkExistById(id);
+    if (optionDto.category && isValidObjectId(optionDto.category)) {
+      const category = await this.#categoryService.checkExistById(
+        optionDto.category
+      );
+      optionDto.category = category._id;
+    } else {
+      delete optionDto.category;
+    }
+
+    if (optionDto.slug) {
+      optionDto.key = slugify(optionDto.key, {
+        trim: true,
+        replacement: "_",
+        lower: true,
+      });
+      let categoryId = existOption.category;
+      if (optionDto.category) categoryId = optionDto.category;
+      await this.alreadyByExistByCategoryAndKey(optionDto.key, categoryId);
+    }
+
+    if (optionDto?.enum && typeof optionDto.enum === "string") {
+      optionDto.enum = optionDto.enum.split(",").map((e) => e.trim());
+    } else if (!Array.isArray(optionDto.enum)) {
+      delete optionDto.enum;
+    }
+
+    if (isTrue(optionDto?.required)) optionDto.required = true;
+    else if (isFalse(optionDto?.required)) optionDto.required = false;
+    else delete optionDto.required;
+
+    return await this.#model.updateOne({ _id: id }, { $set: optionDto });
   }
 
   async findById(id) {

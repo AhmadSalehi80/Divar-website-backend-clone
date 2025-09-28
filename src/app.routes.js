@@ -10,6 +10,9 @@ mainRouter.use("/auth", AuthRouter)
 mainRouter.use("/user", UserRouter)
 mainRouter.use("/category", CategoryRouter)
 mainRouter.use("/option", OptionRoutes)
+mainRouter.get("/", (req, resp) => {
+    resp.render("pages/index.ejs", {name: "Divar"})
+})
 
 module.exports = {
      mainRouter

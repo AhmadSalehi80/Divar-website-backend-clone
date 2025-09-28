@@ -6,6 +6,7 @@ const OptionSchema = new Schema({
     type: {type: String, enum: ["number", "string", "array", "boolean"]},
     enum: {type: Array, default: []},
     guide: {type: String, required: false},
+    required: {type: Boolean, default: false, required: false},
     category: {type: Types.ObjectId, ref: "Category", required: true} 
 })
 

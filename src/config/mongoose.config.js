@@ -7,3 +7,10 @@ mongoose.connect(process.env.MONGODB_URL).then(() => {
 }).catch((error) => {
     console.log(error?.message ?? "Failed To Connect To MongoDB")
 })
+
+
+
+
+
+
+

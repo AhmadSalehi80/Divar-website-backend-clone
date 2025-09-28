@@ -6,6 +6,7 @@ const { NotFoundHandler } = require("./src/common/exception/notFound.handler")
 const { AllExceptionsHandler } = require("./src/common/exception/all-exception.handler")
 const cors = require('cors');
 const cookieParser = require("cookie-parser")
+const expressEjsLayouts = require("express-ejs-layouts")
 
 dotenv.config()
 
@@ -24,6 +25,12 @@ async function main() {
         if (!req.body) req.body = {}
         next()
     })
+
+    app.use(express.static("public"))
+    app.use(expressEjsLayouts)
+    app.set("view engine", "ejs")
+    app.set("views", "./views");
+    app.set("layout", "./layouts/panel/main.ejs")
 
     // main router with all routes
     app.use(mainRouter)

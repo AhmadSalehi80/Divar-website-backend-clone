@@ -32,6 +32,17 @@ class CategoryController {
             next(error)
         }
     }
+    async remove(req, resp, next) {
+        try {
+            const {id} = req.params
+            await this.#service.remove(id)
+            return resp.json({
+                message: CategoryMessage.Deleted
+            })
+        } catch (error) {
+            next(error)
+        }
+    }
 
 }
 
