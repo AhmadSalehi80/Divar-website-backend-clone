@@ -1,4 +1,4 @@
-const { Schema, Types } = require("mongoose");
+const { Schema, Types, model } = require("mongoose");
 
 const PostSchema = new Schema({
     category: {type: Types.ObjectId, ref: "Category", required: true},
@@ -9,6 +9,8 @@ const PostSchema = new Schema({
     images: {type: [String], required: false, default: []},
     title: {type: String, required: true},
     content: {type: String, required: true} 
+}, {
+    timestamps: true
 })
 
 const PostModel = model("Post", PostSchema)

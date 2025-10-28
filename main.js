@@ -32,11 +32,12 @@ async function main() {
     app.set("views", "./views");
     app.set("layout", "./layouts/panel/main.ejs")
 
+    // Swagger after routing
+    swaggerConfig(app)
+    
     // main router with all routes
     app.use(mainRouter)
 
-    // Swagger after routing
-    swaggerConfig(app)
 
     // Error handling middlewares 
     NotFoundHandler(app)
