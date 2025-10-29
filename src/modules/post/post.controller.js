@@ -16,7 +16,7 @@ class PostController {
   async createPostPage(req, resp, next) {
     try {
       let {slug} = req.query;
-      let showBack   = false
+      let showBack = false
       let match = {
         parent: null,
       };
@@ -24,7 +24,7 @@ class PostController {
         slug = slug.trim();
         const category = await CategoryModel.findOne({ slug });
         if (!category) throw new createHttpError.NotFound(PostMessage.NotFound);
-        showBack     = true;
+        showBack = true;
         match = { parent: category._id };
       } else {
       }
@@ -35,7 +35,7 @@ class PostController {
       ]);
       resp.render("./pages/panel/create-post.ejs", {
         categories,
-        showBack    
+        showBack
       });
     } catch (error) {
       next(error);
