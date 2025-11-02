@@ -11,8 +11,11 @@ class PostService {
     this.#optionModel = OptionModel;
   }
 
+  async getCategoryOption(categoryId) {
+    const options = await this.#optionModel.find({ category: categoryId });
 
-
+    return options;
+  }
 }
 
 module.exports = new PostService();

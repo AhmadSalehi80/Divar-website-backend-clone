@@ -6,7 +6,7 @@
     </div>
     <%}%>
     <div class="p-3">
-      <%if(categories && categories.length > 0 ){%>
+      <%if(!options) {%> <%if(categories && categories.length > 0 ){%>
       <ul>
         <%categories.forEach(category => {%>
         <li>
@@ -22,7 +22,21 @@
         </li>
         <%})%>
       </ul>
-      <%}%>
+      <%}%> <%}else{%> <%options.forEach(option => {%>
+      <label><%=option.title%></label>
+      <%if(option.type == "array"){%>
+      <select name="<%option.key%>" class="form-control">
+        <%option.enum.forEach(item => {%> <%})%>
+        <option value="<%=item%>"><%=item%></option>
+      </select>
+      <%}else{%>
+      <input
+        type="text"
+        name="<%option.key%>"
+        class="form-control"
+        placeholder="<%=option.guide%>"
+      />
+      <%}%> <%})%> <%}%>
     </div>
   </div>
 </div>

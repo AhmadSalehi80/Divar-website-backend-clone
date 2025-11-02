@@ -17,6 +17,7 @@ class PostController {
     try {
       let {slug} = req.query;
       let showBack = false
+      let options
       let match = {
         parent: null,
       };
@@ -24,6 +25,7 @@ class PostController {
         slug = slug.trim();
         const category = await CategoryModel.findOne({ slug });
         if (!category) throw new createHttpError.NotFound(PostMessage.NotFound);
+        options = await this.#service.getCategoryOption(category.id)
         showBack = true;
         match = { parent: category._id };
       } else {
@@ -35,7 +37,8 @@ class PostController {
       ]);
       resp.render("./pages/panel/create-post.ejs", {
         categories,
-        showBack
+        showBack,
+        options
       });
     } catch (error) {
       next(error);
