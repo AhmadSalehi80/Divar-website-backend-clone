@@ -17,25 +17,49 @@
             <span
               class="ti ti-<%=category.icon%> nav-small-cap-icon fs-4"
             ></span>
-            <span><%=category.name%></span>
+            <span><%- category.name%></span>
           </a>
         </li>
         <%})%>
       </ul>
-      <%}%> <%}else{%> <%options.forEach(option => {%>
-      <label><%=option.title%></label>
+      <%}%> <%}else{%>
+      <div class="p-2">
+        <label>تصاویر آگهی</label>
+        <input type="file" name="images" multiple class="form-control" />
+      </div>
+      <div class="p-2">
+        <label>عنوان آگهی</label>
+        <input
+          type="text"
+          name="title_post"
+          placeholder="عنوان آگهی"
+          class="form-control"
+        />
+      </div>
+      <div class="p-2">
+        <label>توضیحات آگهی</label>
+        <textarea class="form-control" placeholder="توضیحات آگهی"></textarea>
+      </div>
+
+      <%options.forEach(option => {%>
+      <label><%=option.title%><%=option.required? " * ": ""%></label>
       <%if(option.type == "array"){%>
-      <select name="<%option.key%>" class="form-control">
-        <%option.enum.forEach(item => {%> <%})%>
-        <option value="<%=item%>"><%=item%></option>
-      </select>
+      <div class="p-2">
+        <select name="<%=option.key%>" class="form-select">
+          <%option.enum.forEach(item => { %>
+          <option value="<%= item %>"><%= item %></option>
+          <%})%>
+        </select>
+      </div>
       <%}else{%>
-      <input
-        type="text"
-        name="<%option.key%>"
-        class="form-control"
-        placeholder="<%=option.guide%>"
-      />
+      <div class="p-2">
+        <input
+          type="text"
+          name="<%=option.key%>"
+          class="form-control"
+          placeholder="<%=option.guide%>"
+        />
+      </div>
       <%}%> <%})%> <%}%>
     </div>
   </div>

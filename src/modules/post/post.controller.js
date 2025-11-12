@@ -1,4 +1,4 @@
-const autoBind = require("auto-bind");
+ const autoBind = require("auto-bind");
 const { PostMessage } = require("./post.message");
 const HttpCodes = require("http-codes");
 const postService = require("./post.service");
@@ -25,7 +25,10 @@ class PostController {
         slug = slug.trim();
         const category = await CategoryModel.findOne({ slug });
         if (!category) throw new createHttpError.NotFound(PostMessage.NotFound);
-        options = await this.#service.getCategoryOption(category.id)
+        options = await this.#service.getCategoryOption(category._id)
+        if(options.length == 0) {
+          options = null
+        } 
         showBack = true;
         match = { parent: category._id };
       } else {
