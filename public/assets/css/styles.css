@@ -3,7 +3,6 @@
 @import "../../assets/libs/node_modules/simplebar/dist/simplebar.css";
 @import "../libs/simplebar/dist/simplebar.css";
 @import "../css/icons/tabler-icons/tabler-icons.css";
-@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
 :root,
 [data-bs-theme="light"] {
   --bs-blue: #5d87ff;

@@ -1,10 +1,9 @@
- const autoBind = require("auto-bind");
+const autoBind = require("auto-bind");
 const { PostMessage } = require("./post.message");
 const HttpCodes = require("http-codes");
 const postService = require("./post.service");
 const CategoryModel = require("../category/category.model");
 const createHttpError = require("http-errors");
-
 
 class PostController {
   #service;
@@ -15,9 +14,9 @@ class PostController {
 
   async createPostPage(req, resp, next) {
     try {
-      let {slug} = req.query;
-      let showBack = false
-      let options
+      let { slug } = req.query;
+      let showBack = false;
+      let options, category;
       let match = {
         parent: null,
       };
@@ -25,10 +24,10 @@ class PostController {
         slug = slug.trim();
         const category = await CategoryModel.findOne({ slug });
         if (!category) throw new createHttpError.NotFound(PostMessage.NotFound);
-        options = await this.#service.getCategoryOption(category._id)
-        if(options.length == 0) {
-          options = null
-        } 
+        options = await this.#service.getCategoryOption(category._id);
+        if (options.length == 0) {
+          options = null;
+        }
         showBack = true;
         match = { parent: category._id };
       } else {
@@ -41,7 +40,8 @@ class PostController {
       resp.render("./pages/panel/create-post.ejs", {
         categories,
         showBack,
-        options
+        category: category?._id.toString(),
+        options,
       });
     } catch (error) {
       next(error);
