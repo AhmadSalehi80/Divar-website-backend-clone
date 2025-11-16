@@ -50,8 +50,9 @@ class PostController {
 
   async create(req, resp, next) {
     try {
+      console.log(req.body);
       let { name, icon, slug, parent } = req.body;
-      if (parent === "") parent = undefined;
+      // if (parent === "") parent = undefined;
       await this.#service.create({ name, icon, slug, parent });
       return resp.status(HttpCodes.CREATED).json({
         message: PostMessage.Created,
@@ -69,7 +70,7 @@ class PostController {
   }
   async remove(req, resp, next) {
     try {
-      const { id } = req.params;
+      // const { id } = req.params;
     } catch (error) {
       next(error);
     }
@@ -77,3 +78,4 @@ class PostController {
 }
 
 module.exports = new PostController();
+

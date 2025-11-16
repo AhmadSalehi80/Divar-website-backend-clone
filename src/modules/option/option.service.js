@@ -130,7 +130,14 @@ class OptionService {
     return options;
   }
 
-  async checkExistById(id) {
+  // async checkExistById(id) {
+  //   const option = await this.#model.findById(id);
+  //   if (!option) throw new createHttpError.NotFound(OptionMessage.NotFound);
+  //   return option;
+  // }
+
+async checkExistById(id) {
+    if (!isValidObjectId(id)) throw new createHttpError.BadRequest("Invalid option id");
     const option = await this.#model.findById(id);
     if (!option) throw new createHttpError.NotFound(OptionMessage.NotFound);
     return option;
