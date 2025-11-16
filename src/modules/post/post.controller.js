@@ -4,6 +4,7 @@ const HttpCodes = require("http-codes");
 const postService = require("./post.service");
 const CategoryModel = require("../category/category.model");
 const createHttpError = require("http-errors");
+const { Schema, Types, model } = require("mongoose");
 
 class PostController {
   #service;
@@ -22,7 +23,7 @@ class PostController {
       };
       if (slug) {
         slug = slug.trim();
-        const category = await CategoryModel.findOne({ slug });
+        category = await CategoryModel.findOne({ slug });
         if (!category) throw new createHttpError.NotFound(PostMessage.NotFound);
         options = await this.#service.getCategoryOption(category._id);
         if (options.length == 0) {
@@ -51,9 +52,22 @@ class PostController {
   async create(req, resp, next) {
     try {
       console.log(req.body);
-      let { name, icon, slug, parent } = req.body;
+      let { title_post: title, description: content, lat, lng, category } = req.body;
+      delete req.body['title_post'];
+      delete req.body['description']
+      delete req.body['lat']
+      delete req.body['lng']
+      delete req.body['category']
+      let options = req.body
       // if (parent === "") parent = undefined;
-      await this.#service.create({ name, icon, slug, parent });
+      await this.#service.create({ 
+        title, 
+        content, 
+        coordinate: [lat, lng],
+        images: [],
+        category: new Types.ObjectId(category),
+        options
+       });
       return resp.status(HttpCodes.CREATED).json({
         message: PostMessage.Created,
       });

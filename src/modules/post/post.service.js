@@ -16,6 +16,10 @@ class PostService {
 
     return options;
   }
+
+  async create(dto) {
+    return await this.#model.create(dto)
+  }
 }
 
 module.exports = new PostService();
