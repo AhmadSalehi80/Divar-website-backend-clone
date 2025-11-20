@@ -58,6 +58,7 @@ class PostController {
       delete req.body['lat']
       delete req.body['lng']
       delete req.body['category']
+      delete req.body['images']
       let options = req.body
       // if (parent === "") parent = undefined;
       await this.#service.create({ 
