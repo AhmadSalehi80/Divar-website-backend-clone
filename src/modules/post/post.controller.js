@@ -6,6 +6,8 @@ const CategoryModel = require("../category/category.model");
 const createHttpError = require("http-errors");
 const { Types } = require("mongoose");
 const { default: axios } = require("axios");
+const { getAddressDetails } = require("../../common/utils/http");
+const { removePropertyInobject } = require("../../common/utils/functions");
 
 class PostController {
   #service;
@@ -97,73 +99,58 @@ class PostController {
   // }
 
   async create(req, resp, next) {
-  try {
-    let {
-      title_post: title,
-      description: content,
-      lat,
-      lng,
-      category,
-    } = req.body;
-    
-    console.log("Request body:", req.body); // Add this to see what's being received
-    console.log("Files:", req.files); // Check if files are being processed
+    try {
+      let {
+        title_post: title,
+        description: content,
+        lat,
+        lng,
+        category,
+      } = req.body;
 
-    // Validate required fields
-    if (!title || !content || !lat || !lng || !category) {
-      throw new createHttpError.BadRequest("All fields are required");
-    }
+      // Validate required fields
+      if (!title || !content || !lat || !lng || !category) {
+        throw new createHttpError.BadRequest("All fields are required");
+      }
 
-    const result = await axios
-      .get(`${process.env.MAP_IR_URL}?lat=${lat}&lon=${lng}`, {
-        headers: {
-          "x-api-key": process.env.MAP_API_KEY,
-        },
-      })
-      .then((resp) => resp.data)
-      .catch(error => {
-        console.error("Map API error:", error.response?.data || error.message);
-        throw new createHttpError.BadRequest("Invalid coordinates or Map API error");
+      const { address, province, city, district } = getAddressDetails(lat, lng);
+
+      let options = removePropertyInobject(req.body, [
+        "title_post",
+        "description",
+        "lat",
+        "lng",
+        "category",
+        "images",
+      ]);
+      let images = [];
+
+      // Handle file uploads if any
+      if (req.files && req.files.length > 0) {
+        images = req.files.map((file) => file.filename || file.path);
+      }
+
+      await this.#service.create({
+        title,
+        content,
+        coordinate: [parseFloat(lat), parseFloat(lng)],
+        images: images,
+        category: new Types.ObjectId(category),
+        options,
+        address,
+        province,
+        city,
+        district,
       });
 
-    console.log("Map API result:", result); // Log map API response
-
-    delete req.body["title_post"];
-    delete req.body["description"];
-    delete req.body["lat"];
-    delete req.body["lng"];
-    delete req.body["category"];
-    delete req.body["images"];
-    
-    let options = req.body;
-    let images = [];
-    
-    // Handle file uploads if any
-    if (req.files && req.files.length > 0) {
-      images = req.files.map(file => file.filename || file.path);
+      return resp.status(HttpCodes.CREATED).json({
+        message: PostMessage.Created,
+      });
+    } catch (error) {
+      console.error("Create post error:", error); // Detailed error logging
+      next(error);
     }
-
-    await this.#service.create({
-      title,
-      content,
-      coordinate: [parseFloat(lat), parseFloat(lng)],
-      images: images,
-      category: new Types.ObjectId(category),
-      options,
-      address: result.address,
-      province: result.province,
-      city: result.city,
-      district: result.region,
-    });
-    
-    return resp.status(HttpCodes.CREATED).json({
-      message: PostMessage.Created,
-    });
-  } catch (error) {
-    console.error("Create post error:", error); // Detailed error logging
-    next(error);
   }
-}
 
   async find(req, resp, next) {
     try {
