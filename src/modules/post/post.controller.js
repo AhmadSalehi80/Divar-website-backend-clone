@@ -51,55 +51,8 @@ class PostController {
     }
   }
 
-  // async create(req, resp, next) {
-  //   try {
-  //     let {
-  //       title_post: title,
-  //       description: content,
-  //       lat,
-  //       lng,
-  //       category,
-  //     } = req.body;
-  //     const result = await axios
-  //       .get(`${process.env.MAP_IR_URL}?lat=${lat}&lon=${lng}`, {
-  //         headers: {
-  //           "x-api-key": process.env.MAP_API_KEY,
-  //         },
-  //       })
-  //       .then((resp) => resp.data);
-  //       console.log(result);
-  //     delete req.body["title_post"];
-  //     delete req.body["description"];
-  //     delete req.body["lat"];
-  //     delete req.body["lng"];
-  //     delete req.body["category"];
-  //     delete req.body["images"];
-  //     let options = req.body;
-  //     // if (parent === "") parent = undefined;
-  //     await this.#service.create({
-  //       title,
-  //       content,
-  //       coordinate: [lat, lng],
-  //       images: [],
-  //       category: new Types.ObjectId(category),
-  //       options,
-  //       address: result.address,
-  //       province: result.province,
-  //       city: result.city,
-  //       district: result.region,
-
-  //     });
-  //     return resp.status(HttpCodes.CREATED).json({
-  //       message: PostMessage.Created,
-  //     });
-  //   } catch (error) {
-  //     next(error);
-  //   }
-  // }
-
   async create(req, resp, next) {
     try {
-      console.log(req.files);
       let images = req?.files?.map(image => image?.path?.slice(7));
       let {
         title_post: title,
@@ -110,16 +63,16 @@ class PostController {
       } = req.body;
 
       // Validate required fields
-      // if (!title || !content || !lat || !lng || !category) {
-      //   throw new createHttpError.BadRequest("All fields are required");
-      // }
+      if (!title || !content || !lat || !lng || !category) {
+        throw new createHttpError.BadRequest("All fields are required");
+      }
 
-      // lat = parseFloat(lat);
-      // lng = parseFloat(lng);
+      lat = parseFloat(lat);
+      lng = parseFloat(lng);
       
-      // if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-      //   throw new createHttpError.BadRequest("Invalid latitude or longitude");
-      // }
+      if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        throw new createHttpError.BadRequest("Invalid latitude or longitude");
+      }
 
       const { address, province, city, district } = await getAddressDetails(lat, lng);
 
@@ -162,6 +115,8 @@ class PostController {
 
   async find(req, resp, next) {
     try {
+      const posts = await this.#service.find();
+      return resp.render("./pages/panel/posts.ejs", { posts });
     } catch (error) {
       next(error);
     }
