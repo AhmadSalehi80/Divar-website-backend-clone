@@ -10,6 +10,7 @@ const { removePropertyInobject } = require("../../common/utils/functions");
 
 class PostController {
   #service;
+  success_message;
   constructor() {
     autoBind(this);
     this.#service = postService;
@@ -115,16 +116,9 @@ class PostController {
         district,
       });
 
-      // return resp.status(HttpCodes.CREATED).json({
-      //   message: PostMessage.Created,
-      // });
-      const posts = await this.#service.find(userId);
-      return resp.render("./pages/panel/posts.ejs", {
-        posts,
-        count: posts.length,
-        success_message: PostMessage.Created,
-        error_message: null,
-      });
+      this.success_message = PostMessage.Created
+      return resp.redirect("/post/my")
+      
     } catch (error) {
       console.error("Create post error:", error); // Detailed error logging
       next(error);
@@ -135,19 +129,25 @@ class PostController {
     try {
       const userId = req.user._id;
       const posts = await this.#service.find(userId);
-      return resp.render("./pages/panel/posts.ejs", {
+      resp.render("./pages/panel/posts.ejs", {
         posts,
         count: posts.length,
-        success_message: null,
+        success_message: this.success_message ,
         error_message: null,
       });
+      this.success_message = null
     } catch (error) {
       next(error);
     }
   }
   async remove(req, resp, next) {
     try {
-      // const { id } = req.params;
+      const { id } = req.params;
+      await this.#service.remove(id);    
+      this.success_message =  PostMessage.Deleted
+      return resp.redirect("/post/my")
+      
+      
     } catch (error) {
       next(error);
     }

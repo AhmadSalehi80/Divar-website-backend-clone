@@ -1,11 +1,10 @@
 const PostMessage = Object.freeze({
-    Created: "Post Created Successfully",
-    NotFound: "Post Not Found",
-    AlreadyExists: "Post Already Exists",
-    Deleted: "Post Deleted Successfully",
-    RequestInvalid: "Request is Invalid",
-})
-
+    Created: "آگهی با موفقیت ایجاد شد",
+    NotFound: "آگهی یافت نشد",
+    AlreadyExist: "آگهی تکراری میباشد",
+    Deleted: "آگهی با موفقیت حذف شد",
+    RequestInvalid: "درخواست شما صحیح نمیباشد",
+});
 module.exports = {
     PostMessage
-}
+};
