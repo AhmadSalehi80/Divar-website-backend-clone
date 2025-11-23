@@ -22,6 +22,11 @@
               </tr>
             </thead>
             <tbody>
+              
+              <%if(posts.length == 0) {%>
+                <p class="alert alert-warning">شما هیچ آگهی را ثبت نکرده‌اید</p>
+              <%}%> 
+              
               <%posts.forEach(post => {%>
               <tr>
                 <td><%=post._id%></td>
@@ -32,6 +37,7 @@
                 </td>
               </tr>
               <%})%>
+
             </tbody>
           </table>
         </div>
