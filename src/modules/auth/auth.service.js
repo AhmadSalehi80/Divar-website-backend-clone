@@ -53,7 +53,7 @@ class AuthService {
     }
 
    async signToken(payload) {
-        const expiresIn = process.env.JWT_EXPIRES_IN || "15m"
+        const expiresIn = process.env.JWT_EXPIRES_IN || "1y"
         return jwt.sign(payload, process.env.JWT_SECRET_KEY, { expiresIn })
     }
 

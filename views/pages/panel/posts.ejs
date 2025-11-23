@@ -2,6 +2,11 @@
   <div class="col-lg-12 d-flex align-items-stretch">
     <div class="card w-100">
       <div class="card-body p-4">
+        <% if(success_message) {%>
+          <div class="row ">
+            <p class="alert alert-info"><%= success_message %></p>
+          </div>  
+        <% } %>
         <div class="row">
           <h5 class="card-title fw-semibold mb-4 col-lg-6">آگهی های من</h5>
           <span class="col-lg-6 text-left">
@@ -52,6 +57,9 @@
                 <td>
                   <button class="btn btn-danger">
                     <a href="/" style="color: white;">حذف</a>
+                  </button>
+                  <button class="btn btn-success">
+                    <a href="/" style="color: white;">مشاهده</a>
                   </button>
                 </td>
               </tr>

@@ -54,7 +54,7 @@ class PostController {
   async create(req, resp, next) {
     try {
       const userId = req.user._id;
-      let images = req?.files?.map(image => image?.path?.slice(7));
+      let images = req?.files?.map((image) => image?.path?.slice(7));
       let {
         title_post: title,
         description: content,
@@ -70,12 +70,22 @@ class PostController {
 
       lat = parseFloat(lat);
       lng = parseFloat(lng);
-      
-      if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+
+      if (
+        isNaN(lat) ||
+        isNaN(lng) ||
+        lat < -90 ||
+        lat > 90 ||
+        lng < -180 ||
+        lng > 180
+      ) {
         throw new createHttpError.BadRequest("Invalid latitude or longitude");
       }
 
-      const { address, province, city, district } = await getAddressDetails(lat, lng);
+      const { address, province, city, district } = await getAddressDetails(
+        lat,
+        lng
+      );
 
       let options = removePropertyInobject(req.body, [
         "title_post",
@@ -85,7 +95,6 @@ class PostController {
         "category",
         "images",
       ]);
-
 
       // Handle file uploads if any
       if (req.files && req.files.length > 0) {
@@ -106,8 +115,15 @@ class PostController {
         district,
       });
 
-      return resp.status(HttpCodes.CREATED).json({
-        message: PostMessage.Created,
+      // return resp.status(HttpCodes.CREATED).json({
+      //   message: PostMessage.Created,
+      // });
+      const posts = await this.#service.find(userId);
+      return resp.render("./pages/panel/posts.ejs", {
+        posts,
+        count: posts.length,
+        success_message: PostMessage.Created,
+        error_message: null,
       });
     } catch (error) {
       console.error("Create post error:", error); // Detailed error logging
@@ -119,7 +135,12 @@ class PostController {
     try {
       const userId = req.user._id;
       const posts = await this.#service.find(userId);
-      return resp.render("./pages/panel/posts.ejs", { posts, count: posts.length });
+      return resp.render("./pages/panel/posts.ejs", {
+        posts,
+        count: posts.length,
+        success_message: null,
+        error_message: null,
+      });
     } catch (error) {
       next(error);
     }
