@@ -3,14 +3,14 @@
     <div class="card w-100">
       <div class="card-body p-4">
         <% if(success_message) {%>
-          <div class="row ">
-            <p class="alert alert-info"><%= success_message %></p>
-          </div>  
+        <div class="row">
+          <p class="alert alert-info"><%= success_message %></p>
+        </div>
         <% } %>
         <div class="row">
           <h5 class="card-title fw-semibold mb-4 col-lg-6">آگهی های من</h5>
           <span class="col-lg-6 text-left">
-            <div class="w-100 text-left" style="text-align: left;">
+            <div class="w-100 text-left" style="text-align: left">
               <a href="/post/create" class="btn btn-info"> انتشار آگهی جدید</a>
             </div>
           </span>
@@ -55,11 +55,15 @@
                   jYYYY`)%>
                 </td>
                 <td>
-                  <button class="btn btn-danger">
-                    <a href="/post/delete/<%=post._id%>" style="color: white;">حذف</a>
-                  </button>
+                  <form
+                    action="/post/delete/<%=post._id%>?_method=delete"
+                    method="post"
+                    class="d-inline"
+                  >
+                    <button class="btn btn-danger" type="submit">حذف</button>
+                  </form>
                   <button class="btn btn-success">
-                    <a href="/" style="color: white;">مشاهده</a>
+                    <a href="/" style="color: white">مشاهده</a>
                   </button>
                 </td>
               </tr>
