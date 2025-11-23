@@ -22,14 +22,16 @@
               </tr>
             </thead>
             <tbody>
-                <%posts.forEach(post => {%>
-                    <tr>
-                        <td><%=post._id%></td>
-                        <td><%=post.title%></td>
-                        <td><%=post.content%></td>
-                        <td><%=post.createdAt%></td>
-                    </tr>    
-                <%})%>
+              <%posts.forEach(post => {%>
+              <tr>
+                <td><%=post._id%></td>
+                <td><%=post.title%></td>
+                <td><%=post.content%></td>
+                <td>
+                  <%=moment(post.createdAt).locale("fa").format("jDD jMMMM jYYYY")%>
+                </td>
+              </tr>
+              <%})%>
             </tbody>
           </table>
         </div>

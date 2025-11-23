@@ -9,6 +9,7 @@ const {
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const expressEjsLayouts = require("express-ejs-layouts");
+const moment = require("jalali-moment");
 
 dotenv.config();
 
@@ -16,8 +17,6 @@ async function main() {
   const app = express();
   const port = process.env.PORT;
   require("./src/config/mongoose.config");
-
-  
 
   app.use(cors());
   app.use(express.json());
@@ -41,6 +40,7 @@ async function main() {
 
   // main router with all routes
   app.use(mainRouter);
+  app.locals.moment = moment;
 
   // Error handling middlewares
   NotFoundHandler(app);
