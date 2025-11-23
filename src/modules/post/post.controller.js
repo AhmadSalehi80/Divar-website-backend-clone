@@ -5,7 +5,6 @@ const postService = require("./post.service");
 const CategoryModel = require("../category/category.model");
 const createHttpError = require("http-errors");
 const { Types } = require("mongoose");
-const { default: axios } = require("axios");
 const { getAddressDetails } = require("../../common/utils/http");
 const { removePropertyInobject } = require("../../common/utils/functions");
 
@@ -100,6 +99,8 @@ class PostController {
 
   async create(req, resp, next) {
     try {
+      console.log(req.files);
+      let images = req?.files?.map(image => image?.path?.slice(7));
       let {
         title_post: title,
         description: content,
@@ -109,11 +110,18 @@ class PostController {
       } = req.body;
 
       // Validate required fields
-      if (!title || !content || !lat || !lng || !category) {
-        throw new createHttpError.BadRequest("All fields are required");
-      }
+      // if (!title || !content || !lat || !lng || !category) {
+      //   throw new createHttpError.BadRequest("All fields are required");
+      // }
 
-      const { address, province, city, district } = getAddressDetails(lat, lng);
+      // lat = parseFloat(lat);
+      // lng = parseFloat(lng);
+      
+      // if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      //   throw new createHttpError.BadRequest("Invalid latitude or longitude");
+      // }
+
+      const { address, province, city, district } = await getAddressDetails(lat, lng);
 
       let options = removePropertyInobject(req.body, [
         "title_post",
@@ -123,7 +131,7 @@ class PostController {
         "category",
         "images",
       ]);
-      let images = [];
+
 
       // Handle file uploads if any
       if (req.files && req.files.length > 0) {
