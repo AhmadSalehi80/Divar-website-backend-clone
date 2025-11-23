@@ -53,6 +53,7 @@ class PostController {
 
   async create(req, resp, next) {
     try {
+      const userId = req.user._id;
       let images = req?.files?.map(image => image?.path?.slice(7));
       let {
         title_post: title,
@@ -92,6 +93,7 @@ class PostController {
       }
 
       await this.#service.create({
+        userId,
         title,
         content,
         coordinate: [parseFloat(lat), parseFloat(lng)],
@@ -117,7 +119,7 @@ class PostController {
     try {
       const userId = req.user._id;
       const posts = await this.#service.find(userId);
-      return resp.render("./pages/panel/posts.ejs", { posts });
+      return resp.render("./pages/panel/posts.ejs", { posts, count: posts.length });
     } catch (error) {
       next(error);
     }

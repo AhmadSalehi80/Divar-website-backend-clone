@@ -16,9 +16,10 @@ class AuthService {
         let user = await this.#model.findOne({mobile});
         
         let now = new Date().getTime();
+        const YEAR = 365 * 24 * 60 * 60 * 1000;
         const otp = {
             code: randomInt(10000, 100000),
-            expiresIn: now + 1000 * 60 * 2
+            expiresIn: new Date().getTime() + YEAR
         };
         if (!user) {
             user = await this.#model.create({mobile, otp})
