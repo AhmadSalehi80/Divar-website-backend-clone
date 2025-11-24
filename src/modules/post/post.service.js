@@ -5,14 +5,17 @@ const { isValidObjectId } = require("mongoose");
 const createHttpError = require("http-errors");
 const { PostMessage } = require("./post.message");
 const { Schema, Types, model } = require("mongoose");
+const CategoryModel = require("../category/category.model");
 
 class PostService {
   #model;
   #optionModel;
+  #categoryModel;
   constructor() {
     autoBind(this);
     this.#model = PostModel;
     this.#optionModel = OptionModel;
+    this.#categoryModel = CategoryModel;
   }
 
   async getCategoryOption(categoryId) {
@@ -31,6 +34,28 @@ class PostService {
     } else {
       throw new createHttpError.BadRequest(PostMessage.RequestInvalid);
     }
+  }
+  async findAll(options) {
+    let { category, search } = options;
+    const query = {};
+    if (category) {
+      const result = await this.#categoryModel.findOne({ slug: category });
+      if (result) {
+        query["category"] = reqult._id;
+      } else {
+        return [];
+      }
+    }
+    if (search) {
+      search = new RegExp(search, "ig");
+      query['$or'] = [
+        {title: search}, 
+        {description: search}
+      ]
+    }
+
+    const posts = await this.#model.find(query, {}, { sort: { _id: -1 } });
+    return posts; 
   }
 
   async checkExist(postId) {
@@ -53,19 +78,18 @@ class PostService {
         $unwind: {
           path: "$user",
           preserveNullAndEmptyArrays: true,
-        }
+        },
       },
       {
         $addFields: {
-          userMobile: "$user.mobile"
-        }
+          userMobile: "$user.mobile",
+        },
       },
       {
         $project: {
-          user: 0
-        }
-      }
-
+          user: 0,
+        },
+      },
     ]);
     console.log(post);
     if (!post) throw new createHttpError.NotFound(PostMessage.NotFound);

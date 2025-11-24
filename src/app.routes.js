@@ -5,6 +5,8 @@ const { CategoryRouter } = require("./modules/category/category.routes");
 const { OptionRoutes } = require("./modules/option/option.routes");
 const { PostRouter } = require("./modules/post/post.routes");
 const Authorization = require("./common/guard/authorization.guard");
+const PostController = require("./modules/post/post.controller");
+const postController = require("./modules/post/post.controller");
 
 const mainRouter = Router();
 
@@ -24,10 +26,7 @@ mainRouter.get("/auth/login", (req, resp) => {
     resp.locals.layout = "./layouts/auth/main.ejs";
     resp.render("./pages/auth/login.ejs");
 });
-mainRouter.get("/", (req, resp) => {
-    resp.locals.layout = "./layouts/website/main.ejs";
-    resp.render("./pages/home/index.ejs");
-})
+mainRouter.get("/", postController.postList)
 module.exports = {
   mainRouter,
 };

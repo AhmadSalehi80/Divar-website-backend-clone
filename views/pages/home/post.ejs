@@ -53,8 +53,24 @@
       </div>
     </div>
     <div class="post-image">
-      <div class="post-thumbnail">
-        <img src="/upload/<%=post.images[0]  %>" alt="" class="post-thumbnail" />
+      <div class="swiper">
+        <!-- Additional required wrapper -->
+        <div class="swiper-wrapper">
+          <!-- Slides -->
+          <%for(let image of post.images) {%>
+            <div class="swiper-slide post-thumbnail">
+              <img src="/upload/<%=image%>" alt="" style="width: 100%" />
+            </div>
+            <%}%>
+              ...
+        </div>
+        <!-- If we need pagination -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+
+        <!-- If we need scrollbar -->
+        <div class="swiper-scrollbar"></div>
       </div>
       <div class="post-note">
         <div class="post-note-input">
@@ -84,10 +100,32 @@
     </div>
     <footer></footer>
   </div>
-  <script type="module">
+
+   <style>
+.swiper {
+  width: 490px;
+  height: 300px;
+  position: relative;
+}
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.swiper-button-prev, .swiper-button-next {
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+}
+
+  </style>
+
+  <script>
     const callDetailBtn = document.getElementById("call-detail");
     callDetailBtn.addEventListener("click", (e) => {
-      console.log(e);
       Swal.fire({
         title: "<%=post.userMobile%>",
         confirmButtonText: "تماس",
@@ -97,4 +135,21 @@
         }
       });
     });
+    var swiper = new Swiper('.swiper', {
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      },
+      scrollbar: {
+        el: '.swiper-scrollbar',
+      },
+      loop: true
+    });
+
   </script>
+
+ 

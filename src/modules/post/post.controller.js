@@ -62,6 +62,7 @@ class PostController {
         lat,
         lng,
         category,
+        amount
       } = req.body;
 
       // Validate required fields
@@ -89,6 +90,7 @@ class PostController {
       );
 
       let options = removePropertyInobject(req.body, [
+        "amount",
         "title_post",
         "description",
         "lat",
@@ -105,6 +107,7 @@ class PostController {
       await this.#service.create({
         userId,
         title,
+        amount,
         content,
         coordinate: [parseFloat(lat), parseFloat(lng)],
         images: images,
@@ -157,6 +160,18 @@ class PostController {
       resp.locals.layout = "./layouts/website/main.ejs";
       resp.render("./pages/home/post.ejs", {
         post,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+  async postList(req, resp, next) {
+    try {
+      const query = req.query;
+      const posts = await this.#service.findAll(query);
+      resp.locals.layout = "./layouts/website/main.ejs";
+      resp.render("./pages/home/index.ejs", {
+        posts,
       });
     } catch (error) {
       next(error);

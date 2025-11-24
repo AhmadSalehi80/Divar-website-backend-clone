@@ -45,7 +45,7 @@
                   </p>
                 </td>
               </tr>
-              <%}%> <%posts.forEach(post => {%>
+              <%}else{%>  <%posts.forEach(post => {%>
               <tr>
                 <td><%=post._id%></td>
                 <td><%=post.title%></td>
@@ -67,7 +67,7 @@
                   </button>
                 </td>
               </tr>
-              <%})%>
+              <%})}%>
             </tbody>
           </table>
         </div>
