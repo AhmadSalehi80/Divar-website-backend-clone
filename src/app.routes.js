@@ -13,17 +13,21 @@ mainRouter.use("/user", UserRouter);
 mainRouter.use("/category", CategoryRouter);
 mainRouter.use("/post", PostRouter);
 mainRouter.use("/option", OptionRoutes);
-mainRouter.get("/:id", (req, res) => {
-    res.locals.layout = "./layouts/website/main.ejs";
-    res.render("./pages/home/index.ejs");
+// mainRouter.get("/:id", (req, resp) => {
+//     resp.locals.layout = "./layouts/website/main.ejs";
+//     resp.render("./pages/home/index.ejs");
+// });
+mainRouter.get("/panel", (req, resp) => {
+    resp.render("./pages/panel/dashboard.ejs");
 });
-mainRouter.get("/panel", (req, res) => {
-    res.render("./pages/panel/dashboard.ejs");
+mainRouter.get("/auth/login", (req, resp) => {
+    resp.locals.layout = "./layouts/auth/main.ejs";
+    resp.render("./pages/auth/login.ejs");
 });
-mainRouter.get("/auth/login", (req, res) => {
-    res.locals.layout = "./layouts/auth/main.ejs";
-    res.render("./pages/auth/login.ejs");
-});
+mainRouter.get("/", (req, resp) => {
+    resp.locals.layout = "./layouts/website/main.ejs";
+    resp.render("./pages/home/index.ejs");
+})
 module.exports = {
   mainRouter,
 };

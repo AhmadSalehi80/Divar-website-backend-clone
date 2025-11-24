@@ -116,9 +116,8 @@ class PostController {
         district,
       });
 
-      this.success_message = PostMessage.Created
-      return resp.redirect("/post/my")
-      
+      this.success_message = PostMessage.Created;
+      return resp.redirect("/post/my");
     } catch (error) {
       console.error("Create post error:", error); // Detailed error logging
       next(error);
@@ -132,10 +131,10 @@ class PostController {
       resp.render("./pages/panel/posts.ejs", {
         posts,
         count: posts.length,
-        success_message: this.success_message ,
+        success_message: this.success_message,
         error_message: null,
       });
-      this.success_message = null
+      this.success_message = null;
     } catch (error) {
       next(error);
     }
@@ -143,11 +142,22 @@ class PostController {
   async remove(req, resp, next) {
     try {
       const { id } = req.params;
-      await this.#service.remove(id);    
-      this.success_message =  PostMessage.Deleted
-      return resp.redirect("/post/my")
-      
-      
+      await this.#service.remove(id);
+      this.success_message = PostMessage.Deleted;
+      return resp.redirect("/post/my");
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async showPost(req, resp, next) {
+    try {
+      const { id } = req.params;
+      const post = await this.#service.checkExist(id);
+      resp.locals.layout = "./layouts/website/main.ejs";
+      resp.render("./pages/home/post.ejs", {
+        post,
+      });
     } catch (error) {
       next(error);
     }

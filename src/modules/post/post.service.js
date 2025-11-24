@@ -33,9 +33,9 @@ class PostService {
   }
 
   async checkExist(postId) {
-    if (!postId || !isValidObjectId(postId)) {
-      throw new createHttpError.BadRequest(postMessage.RequestInvalid);
-    }
+    if (!postId || !isValidObjectId(postId))
+      throw new createHttpError.BadRequest(PostMessage.RequestInvalid);
+
     const post = await this.#model.findById(postId);
     if (!post) throw new createHttpError.NotFound(PostMessage.NotFound);
     return post;
