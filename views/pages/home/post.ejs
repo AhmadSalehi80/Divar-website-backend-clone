@@ -11,11 +11,11 @@
         </div>
       </div>
       <div class="post-action">
-        <button class="post-button-action button">اطلاعات تماس</button>
+        <button class="post-button-action button" id="call-detail" type="button">اطلاعات تماس</button>
         <button class="post-button-chat button">چت</button>
 
-        <img class="post-bookmark" src="./img/bookmark.svg" alt="" />
-        <img src="./img/share.svg" class="post-share" alt="" />
+        <img class="post-bookmark" src="/home/img/bookmark.svg" alt="" />
+        <img src="/home/img/share.svg" class="post-share" alt="" />
       </div>
       <div class="post-list">
         <a href="" class="post-landing">
@@ -46,39 +46,60 @@
       <div class="post-description">
         <h2 class="post-description-title">توضیحات</h2>
         <div class="post-description-detail">
-          <p><%=post.content  %></p>
+          <p>
+            <%=post.content %>
+          </p>
         </div>
       </div>
     </div>
-          <div class="post-image">
-        <div class="post-thumbnail">
-          <img src="/upload/<%=post.images[0]  %>" alt="" class="post-thumbnail" />
-        </div>
-        <div class="post-note">
-          <div class="post-note-input">
-            <textarea name="note" id="note" placeholder="یادداشت شما..."></textarea>
-          </div>
-          <p>
-            یادداشت تنها برای شما قابل دیدن است و پس از حذف آگهی، پاک خواهد
-            شد.
-          </p>
-        </div>
-        <div>
-          <a href="#" class="post-privacy-link">
-            <div class="post-privacy post-row">
-              <img src="./img/message.svg" alt="" />
-              <p>راهنمایی خرید امن</p>
-            </div>
-          </a>
-        </div>
-        <div>
-          <a href="#" class="post-privacy-link">
-            <div class="post-privacy post-row">
-              <img src="./img/message.svg" alt="">
-              <p> ثبت تخلف و مشکل آگهی</p>
-            </div>
-          </a>
-        </div>
+    <div class="post-image">
+      <div class="post-thumbnail">
+        <img src="/upload/<%=post.images[0]  %>" alt="" class="post-thumbnail" />
       </div>
+      <div class="post-note">
+        <div class="post-note-input">
+          <textarea name="note" id="note" placeholder="یادداشت شما..."></textarea>
+        </div>
+        <p>
+          یادداشت تنها برای شما قابل دیدن است و پس از حذف آگهی، پاک خواهد
+          شد.
+        </p>
+      </div>
+      <div>
+        <a href="#" class="post-privacy-link">
+          <div class="post-privacy post-row">
+            <img src="./img/message.svg" alt="" />
+            <p>راهنمایی خرید امن</p>
+          </div>
+        </a>
+      </div>
+      <div>
+        <a href="#" class="post-privacy-link">
+          <div class="post-privacy post-row">
+            <img src="./img/message.svg" alt="">
+            <p> ثبت تخلف و مشکل آگهی</p>
+          </div>
+        </a>
+      </div>
+    </div>
     <footer></footer>
   </div>
+  <script type="module">
+    const callDetailBtn = document.getElementById("call-detail");
+    callDetailBtn.addEventListener("click", (e) => {
+      console.log(e);
+      Swal.fire({
+        title: "Do you want to save the changes?",
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: "Save",
+        denyButtonText: `Don't save`
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire("Saved!", "", "success");
+        } else if (result.isDenied) {
+          Swal.fire("Changes are not saved", "", "info");
+        }
+      });
+    });
+  </script>

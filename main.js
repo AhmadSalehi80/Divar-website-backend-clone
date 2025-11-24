@@ -34,6 +34,8 @@ async function main() {
   app.use(expressEjsLayouts);
   app.use(methodOverride("_method"));
   app.set("view engine", "ejs");
+  app.set("layout extractScripts", true);
+  app.set("layout extractStyles", true);
   app.set("views", "./views");
   app.set("layout", "./layouts/panel/main.ejs");
 
